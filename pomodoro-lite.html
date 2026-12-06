@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Minimal Offline Pomodoro Lite | AI Efficiency Lab</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0c10;color:#f3f4f6;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+  .card{background:#161820;border:1px solid rgba(255,255,255,.08);padding:42px 56px;border-radius:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .time{font-size:84px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-2px;margin:10px 0 24px}
+  button{background:#38bdf8;color:#0b0c10;border:none;padding:10px 22px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin:0 6px}
+  button.sec{background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,.15)}
+  .foot{font-size:13px;color:#64748b}
+  .foot a{color:#38bdf8;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:13px;color:#38bdf8;letter-spacing:1.5px;font-weight:700">MINIMAL OFFLINE POMODORO LITE</div>
+    <div class="time" id="t">25:00</div>
+    <div>
+      <button id="toggle">Start</button>
+      <button class="sec" id="reset">Reset</button>
+    </div>
+  </div>
+  <div class="foot">Need 4 Themes + Flip Clock + Synthesized Rain/White Noise? <a href="https://afdian.com/item/e7c7aa06f14211f18ddf525400c8052f" target="_blank">Get Pro Edition</a></div>
+<script>
+let sec=1500,run=false,iv=null;
+const t=document.getElementById('t'),b=document.getElementById('toggle');
+const draw=()=>{t.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');};
+b.onclick=()=>{
+  run=!run; b.textContent=run?'Pause':'Start';
+  if(run){iv=setInterval(()=>{if(sec>0){sec--;draw();}else{clearInterval(iv);run=false;b.textContent='Start';}},1000);}
+  else clearInterval(iv);
+};
+document.getElementById('reset').onclick=()=>{clearInterval(iv);run=false;sec=1500;b.textContent='Start';draw();};
+</script>
+</body>
+</html>
